@@ -1,0 +1,131 @@
+:root{--am:#fd0;--vm:#d71920;--pr:#000;--br:#fff;--m:clamp(20px,4.6vw,88px);--mola:cubic-bezier(.2,.9,.25,1)}
+*{box-sizing:border-box;margin:0}
+html{overflow-x:clip;background:var(--pr);-webkit-text-size-adjust:100%}
+body{background:var(--pr);color:var(--br);font:450 clamp(18px,1.32vw,23px)/1.42 "Roboto Flex",Roboto,system-ui,sans-serif;overflow-x:clip}
+h1,h2,blockquote{font-weight:850;font-variation-settings:"wdth" 74;line-height:.94;letter-spacing:-.022em;text-wrap:balance}
+h2,#provas blockquote{font-size:clamp(42px,5.7vw,118px)}
+p{text-wrap:pretty}img{display:block}a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:.09em}
+:focus-visible{outline:4px solid var(--br);outline-offset:4px;box-shadow:0 0 0 4px var(--pr)}
+::selection{background:var(--vm);color:var(--br)}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pular{position:fixed;left:12px;top:-80px;z-index:30;background:var(--am);color:var(--pr);padding:12px 18px;font-weight:700;border-radius:99px}.pular:focus{top:12px}
+.botao{display:inline-flex;align-items:center;min-height:52px;padding:10px 24px;border-radius:99px;background:var(--am);color:var(--pr);font-weight:750;font-variation-settings:"wdth" 88;line-height:1.1;text-decoration:none;transition:background .2s,color .2s,transform .2s}
+.botao:hover{background:var(--br);color:var(--pr)}.botao:active{transform:scale(.97)}
+.tela{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+
+/* o logo original tem letras pretas: vai em uma cápsula branca, sem mudar nada nele */
+#topo{position:fixed;z-index:20;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:clamp(12px,1.7vw,24px) var(--m);pointer-events:none}
+#topo>*{pointer-events:auto}.logo{background:var(--br);padding:8px 20px 7px;border-radius:99px}.logo img{width:clamp(78px,6.6vw,108px);height:auto}
+#topo .botao{white-space:nowrap;min-height:46px;padding:8px 20px;font-size:clamp(16px,1.1vw,19px)}
+#topo.claro .botao{background:var(--pr);color:var(--br)}
+
+/* ---------- o filme: uma tela presa, a rolagem é a câmera */
+#filme{position:relative;z-index:1}
+#casal{position:absolute;inset:0;z-index:0;overflow:hidden;background:var(--pr)}
+#casal img{width:100%;height:100%;object-fit:cover;object-position:52% 24%;will-change:transform}
+#casal::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000 6%,rgba(0,0,0,.86) 26%,rgba(0,0,0,.1) 56%,rgba(0,0,0,.28)),linear-gradient(90deg,rgba(0,0,0,.45),transparent 40%)}
+#c{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+#casal.fim{z-index:2}
+#titulo{position:absolute;z-index:0;left:var(--m);right:var(--m);bottom:clamp(30px,5.6vh,64px);display:flex;align-items:flex-end;justify-content:space-between;gap:clamp(20px,3vw,60px)}
+h1{font-size:clamp(100px,23vw,56vh);font-weight:900;font-variation-settings:"wdth" 82;line-height:.74;letter-spacing:-.045em;white-space:nowrap;display:flex;align-items:flex-end;will-change:transform}
+h1 .o{flex:none;width:.83em;height:.83em;margin:0 .05em -.045em 0}
+/* o alvo em CSS segura o lugar até o 3D ficar pronto, e fica se ele não existir */
+h1 .o::before{content:"";display:block;width:100%;height:100%;border-radius:50%;background:radial-gradient(closest-side,var(--vm) 21.6%,#000 22.4% 41.5%,var(--am) 42.3% 60.9%,#000 61.7% 80.7%,var(--am) 81.5% 99%,transparent)}
+.com3d h1 .o::before{visibility:hidden}
+h1 i{font-style:normal;display:inline-block}
+#titulo p{max-width:15em;font-size:clamp(20px,1.75vw,32px);line-height:1.18;font-weight:600;padding-bottom:.1em}
+.luz h1 i{animation:salta .8s var(--mola) backwards}.luz h1 i:nth-child(1){animation-delay:.35s}.luz h1 i:nth-child(2){animation-delay:.42s}.luz h1 i:nth-child(3){animation-delay:.49s}.luz h1 i:nth-child(4){animation-delay:.56s}.luz h1 i:nth-child(5){animation-delay:.63s}
+.luz #titulo p{animation:acende .8s .95s backwards}.luz #casal img{animation:acende 1.2s .3s backwards}
+@keyframes salta{from{transform:translateX(-1.1em) scale(.2);opacity:0}}@keyframes acende{from{opacity:0}}
+
+/* ---------- as falas: cada palavra vem de dentro do alvo, para na frente e passa pela câmera */
+.fala{position:absolute;z-index:3;left:var(--m);top:50%;translate:0 -50%;width:min(39vw,820px);pointer-events:none;--lx:24vw;--ly:0vh}
+.fala.dir{left:auto;right:var(--m);width:min(37vw,780px);--lx:-24vw}
+.pal{display:inline-block;opacity:0;transform:translate(var(--lx),var(--ly)) scale(.2);transition:transform .62s var(--mola) calc(var(--i)*38ms),opacity .25s calc(var(--i)*38ms);will-change:transform}
+.fala>p,.fala figcaption{margin-top:.9em}.fala>p,.fala figcaption,.baixo blockquote{opacity:0;transform:translateY(36px);transition:opacity .4s .26s,transform .6s var(--mola) .26s}
+.fala>p{font-size:clamp(19px,1.6vw,29px);line-height:1.28;font-weight:520;max-width:19em}.fala>p+p{transition-delay:.36s}
+.fala.on .pal,.fala.on>p,.fala.on figcaption,.fala.on blockquote{opacity:1;transform:none}.fala.on a{pointer-events:auto}
+.fala.foi .pal{transform:translate(calc(var(--lx)*-.7),calc(var(--ly)*-.7)) scale(2.3);transition:transform .42s cubic-bezier(.5,0,.9,.5) calc(var(--i)*16ms),opacity .3s calc(var(--i)*16ms + 40ms)}
+.fala.foi>p,.fala.foi figcaption,.baixo.foi blockquote{transform:translateY(-30px);transition:opacity .16s,transform .3s}
+.fala[data-tom=claro],#caminho .fala,#time .fala{color:var(--pr)}
+.fala.baixo{top:auto;bottom:clamp(40px,7.4vh,86px);translate:none;width:min(1080px,86vw);--lx:0vw;--ly:-24vh}
+.fala blockquote{font-size:clamp(23px,2.35vw,44px);margin-top:.5em;font-weight:600;font-variation-settings:"wdth" 88,"slnt" -10;line-height:1.1;letter-spacing:-.012em;color:var(--am);max-width:21em}
+.fala.baixo>p{max-width:32em;font-size:clamp(18px,1.35vw,24px)}.fala a:not(.botao){font-weight:750}
+
+#faixas{position:absolute;z-index:3;left:var(--m);bottom:clamp(20px,3.6vh,36px);display:flex;align-items:center;gap:14px;opacity:0;transition:opacity .3s,color .2s}#faixas ol{display:flex;gap:1.3em;padding:0;list-style:none;font-size:clamp(16px,1.1vw,20px);font-weight:600}
+#faixas svg{width:44px;height:44px;flex:none}#faixas circle{fill:var(--pr);stroke:currentColor;stroke-width:6;transition:fill .3s}#faixas circle.aqui{fill:var(--vm)}#faixas.claro circle:not(.aqui){fill:var(--am)}
+#faixas.on{opacity:1}#faixas.claro{color:var(--pr)}#faixas li{opacity:.6;transition:opacity .3s}#faixas li.aqui{opacity:1;text-decoration:underline;text-decoration-thickness:.16em;text-underline-offset:.35em}
+
+/* ---------- as cenas: presas uma sobre a outra, cada passagem é um movimento de câmera ou um objeto */
+.cena{position:relative;height:calc(var(--n)*100vh);margin-top:-200vh;pointer-events:none}
+/* opacidade, e não visibility: Tab e leitor de tela continuam alcançando tudo */
+.cena>.tela{pointer-events:auto;background:var(--pr);opacity:0}
+.camada{position:absolute;inset:0;overflow:hidden;background:var(--pr)}.camada img{width:100%;height:100%;object-fit:cover;will-change:transform}
+#aro{position:fixed;z-index:15;inset:0;width:100%;height:100%;pointer-events:none}#aro circle{fill:none}
+
+#dupla img{object-position:50% 20%}#dupla .carlos img{object-position:50% 16%}
+#dupla .camada::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000 4%,rgba(0,0,0,.8) 28%,transparent 64%)}
+
+/* o caminho: o alvo rola de um lado para o outro e abre cada programa no meio */
+#caminho>.tela{background:var(--br)}
+.bola{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}
+.bola>*{position:absolute;left:0;top:0;translate:-50% -50%;border-radius:50%;max-width:none}
+.bola svg{width:calc(var(--r)*2px);height:calc(var(--r)*2px)}.bola img{width:calc(var(--r)*1.63px);height:calc(var(--r)*1.63px);object-fit:cover}
+.ponto{width:calc(var(--r)*.2px);height:calc(var(--r)*.2px);background:var(--vm)}
+
+#time>.tela{background:var(--am)}#time h2{font-size:clamp(40px,5vw,104px)}
+.volante{position:absolute;left:0;top:0;max-width:none;will-change:transform}
+
+#provas .camada::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.84) 8%,rgba(0,0,0,.6) 45%,rgba(0,0,0,.08) 80%)}
+#provas .fala{width:min(62vw,1160px)}#provas blockquote{margin:0;font-weight:850;font-variation-settings:"wdth" 74;line-height:.95;letter-spacing:-.022em}#provas b{display:block;font-weight:800}#provas figcaption{font-size:clamp(18px,1.5vw,27px)}
+#provas .nomes h2{color:var(--am)}#provas .nomes p{max-width:26em;font-weight:700;font-variation-settings:"wdth" 80;font-size:clamp(21px,2.1vw,38px);line-height:1.22}
+
+#evento .camada::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.88) 10%,rgba(0,0,0,.5) 46%,transparent 78%)}#evento h2{font-size:clamp(46px,7.6vw,146px)}
+
+.janela{position:absolute;z-index:2;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform-origin:50% 49%;will-change:transform}
+.nuvem{position:absolute;z-index:1;left:0;top:0;width:max(150vw,150vh);max-width:none;height:auto;will-change:transform;filter:brightness(1.2)}
+
+/* ---------- o alvo final */
+.fim{height:auto}.fim .vao{height:100vh}
+#alvo>.tela{height:auto;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:1.12fr 1fr;align-items:center;gap:clamp(24px,5vw,90px);padding:clamp(90px,13vh,150px) var(--m) clamp(50px,8vh,90px)}
+#alvo{perspective:none}.palco{position:relative;width:min(100%,82vh);aspect-ratio:1;justify-self:center;will-change:transform}#grande{display:block;width:100%;height:100%;overflow:visible}
+.dardo{position:absolute;left:50%;top:50%;width:47%;height:auto;margin-top:-5.1%;transform-origin:0 50%;pointer-events:none;filter:drop-shadow(14px 22px 10px rgba(0,0,0,.5))}
+.bateu .dardo{transition:transform .38s cubic-bezier(.5,0,.75,0)}.bateu #grande{animation:treme .5s}@keyframes treme{0%{transform:scale(.965) rotate(-1.4deg)}25%{transform:scale(1.012) rotate(1deg)}50%{transform:scale(.995) rotate(-.5deg)}100%{transform:none}}
+#grande g{cursor:pointer;transform-box:view-box;transform-origin:0 0}#grande text{font:800 13px "Roboto Flex",sans-serif;font-variation-settings:"wdth" 82;text-anchor:middle;dominant-baseline:central;pointer-events:none}#grande g[data-faixa="4"] text{dominant-baseline:auto;font-size:14px}#grande .preta text{fill:#fff}
+#grande circle{transition:fill .25s}#grande g:hover text,#grande g.sim text{text-decoration:underline}
+#grande:has(.sim) g[data-faixa="4"]:not(.sim) circle{fill:#5a0b0f}#grande g[data-faixa].sim circle{fill:var(--vm)}#grande g.sim text{fill:#fff}
+fieldset{border:0;padding:0;margin:clamp(22px,4vh,40px) 0 0;display:flex;flex-wrap:wrap;gap:10px}
+fieldset label{position:relative;cursor:pointer}fieldset input{position:absolute;inset:0;opacity:0;cursor:pointer}
+fieldset span{display:block;padding:10px 20px;border-radius:99px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55);font-weight:650;transition:background .2s,box-shadow .2s}
+fieldset label:hover span{box-shadow:inset 0 0 0 2px var(--br)}fieldset input:checked+span{background:var(--vm);box-shadow:none}fieldset input:focus-visible+span{outline:4px solid var(--br);outline-offset:3px}
+#resposta{margin:1.3em 0 1.4em;min-height:5.7em;max-width:27em}
+footer{position:relative;z-index:12;background:var(--pr);padding:clamp(30px,6vh,60px) var(--m) clamp(28px,5vh,48px);display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;font-size:clamp(16px,1vw,18px)}
+footer a{display:inline-block;padding:6px 0;margin-right:1em}footer p{padding:6px 0}footer p:nth-child(2){padding:0}.nota{color:#b9b9b9}
+
+/* ---------- celular e telas em pé */
+@media (max-aspect-ratio:1/1){
+  h2,#provas blockquote{font-size:clamp(38px,11vw,90px)}
+  #topo .botao{font-size:clamp(14px,4.2vw,18px);padding:8px clamp(14px,4.4vw,22px)}.logo{padding:7px 16px 6px}
+  #casal img{height:72%;object-position:52% 30%}#casal::after{background:linear-gradient(0deg,#000 30%,rgba(0,0,0,.72) 42%,transparent 62%,rgba(0,0,0,.2))}
+  #titulo{flex-direction:column;align-items:flex-start;gap:26px;bottom:clamp(34px,6.5vh,70px)}h1{font-size:min(28.8vw,30vh)}#titulo p{font-size:clamp(21px,5.6vw,36px)}
+  .fala,.fala.dir{left:var(--m);right:var(--m);width:auto;top:auto;translate:none;bottom:clamp(74px,11.5vh,130px);--lx:0vw;--ly:-32vh}.fala>p{font-size:clamp(18px,4.8vw,30px)}
+  .cena .fala{bottom:clamp(34px,6vh,70px)}.fala.baixo{width:auto}.fala.baixo>p{font-size:clamp(17px,4.4vw,26px)}
+  #time h2{font-size:clamp(38px,10.4vw,86px)}
+  #faixas{right:var(--m)}#faixas svg{display:none}#faixas ol{flex:1;justify-content:space-between;gap:.4em}
+  #dupla .camada img,#dupla .carlos img{height:62%;object-position:50% 0;transform-origin:50% 12%}#dupla .camada::after{background:linear-gradient(0deg,#000 39%,rgba(0,0,0,.6) 50%,transparent 66%)}
+  #provas .fala{width:auto}#provas .camada::after{background:linear-gradient(0deg,rgba(0,0,0,.95) 25%,rgba(0,0,0,.5) 65%,rgba(0,0,0,.15))}
+  #alvo>.tela{grid-template-columns:1fr;align-content:center}#resposta{min-height:0}.palco{width:min(84vw,42vh)}
+}
+@media (max-height:560px) and (min-aspect-ratio:1/1){h2,#provas blockquote{font-size:clamp(28px,9.5vh,58px)}.fala>p,.fala.baixo>p,#titulo p{font-size:16px;margin-top:.6em}.fala blockquote{font-size:19px}#evento h2{font-size:40px}.fala.baixo{bottom:20px}#provas .nomes p{font-size:17px}#evento .botao{min-height:44px}}
+
+/* ---------- sem movimento: as cenas ficam uma embaixo da outra e nada viaja */
+.calmo #aro,.calmo .bola svg,.calmo .ponto,.calmo .vao,.calmo .volante,.calmo .janela,.calmo .nuvem{display:none}
+.calmo .cena{margin:0;height:auto;pointer-events:auto}.calmo .cena>.tela{position:relative;height:auto;opacity:1}
+.calmo .pal{display:inline;transform:none;transition:none;opacity:1}.calmo .fala>p,.calmo .fala figcaption,.calmo .fala blockquote{transform:none;transition:none;opacity:1}.calmo .fala{transition:none}
+.calmo .bola{position:static;width:auto;height:auto;display:flex;flex-wrap:wrap;gap:20px;padding:16vh var(--m) 0}.calmo .bola img{position:static;translate:none;width:min(40vw,260px);height:min(40vw,260px)}
+.calmo #filme .fala:not(.on){opacity:0}
+.calmo .cena .fala{position:relative;left:0;right:auto;top:auto;bottom:auto;translate:none;width:auto;max-width:62em;padding:7vh var(--m)}.calmo .cena .fala a{pointer-events:auto}
+.calmo .cena .camada{position:relative;inset:auto;height:auto}.calmo .camada img{height:70vh}.calmo .camada::after{display:none}.calmo #provas .camada:nth-child(n+2),.calmo #evento .camada:nth-child(1){display:none}
+.calmo *,.calmo *::before,.calmo *::after{animation:none!important}
+/* sem WebGL: as falas continuam, sobre a cor de cada faixa */
+.sem3d #c{display:none}.sem3d #filme .tela{transition:background .4s}
